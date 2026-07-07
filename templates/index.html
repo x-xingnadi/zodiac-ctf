@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Your Zodiac Signs</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Zodiac Signs</h1>
+        <p class="subtitle">
+            Choose your zodiac sign and discover your element, planet, meaning, and cosmic personality.
+        </p>
+
+        <div class="zodiac-grid">
+            {% for key, zodiac in zodiac_data.items() %}
+                <a class="zodiac-card" href="/zodiac/{{ key }}">
+                    <div class="symbol">{{ zodiac.symbol }}</div>
+                    <h2>{{ zodiac.name }}</h2>
+                    <p>{{ zodiac.element }}</p>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+                <!-- Sometimes the arrow points beyond the page. -->
+
+</body>
+</html>

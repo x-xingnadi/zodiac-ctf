@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ zodiac.name }} - Zodiac Oracle</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <a class="back-link" href="/">← Back to Zodiac Wheel</a>
+
+        <div class="detail-card">
+            <div class="big-symbol">{{ zodiac.symbol }}</div>
+
+            <h1>{{ zodiac.name }}</h1>
+
+            <div class="image-box">
+                <img src="/static/images/{{ zodiac.image }}" alt="{{ zodiac.name }} star map">
+            </div>
+
+            <div class="info-box">
+    <p><strong>Element:</strong> {{ zodiac.element }}</p>
+    <p><strong>Ruling Planet:</strong> {{ zodiac.planet }}</p>
+
+    <h3>Meaning</h3>
+    <p>{{ zodiac.meaning }}</p>
+
+    <h3>Personality Reading</h3>
+    <p>{{ zodiac.personality }}</p>
+
+    <h3>Strengths</h3>
+    <p>{{ zodiac.strengths }}</p>
+
+    <h3>Challenges</h3>
+    <p>{{ zodiac.weaknesses }}</p>
+
+    <h3>Life Message</h3>
+    <p class="life-message">{{ zodiac.life_message }}</p>
+</div>
+
+            {% if sign == "sagittarius" %}
+                <p class="hidden-hint">
+                    The Archer aims higher than the visible stars.
+                </p>
+                <!-- Sagittarius carries a star map, but the secret is not inside the page. -->
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

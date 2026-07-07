@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #f5f5ff;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Starry background effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 120px, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(1px 1px at 230px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 300px 150px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1px 1px at 350px 200px, #fff, transparent),
+        radial-gradient(2px 2px at 420px 50px, rgba(255, 255, 255, 0.85), transparent);
+    background-size: 450px 250px;
+    animation: twinkle 8s infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    font-size: 56px;
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(246, 211, 101, 0.4);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #c7c7ff;
+    margin-bottom: 50px;
+    line-height: 1.6;
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.zodiac-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(246, 211, 101, 0.35);
+    border-radius: 24px;
+    padding: 30px 20px;
+    color: #f5f5ff;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.zodiac-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #f6d365, #fda085, #f6d365);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.zodiac-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: #f6d365;
+    box-shadow: 0 15px 40px rgba(246, 211, 101, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.symbol {
+    font-size: 56px;
+    color: #a8edea;
+    margin-bottom: 10px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.zodiac-card h2 {
+    margin-bottom: 8px;
+    color: #f6d365;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.zodiac-card p {
+    color: #d0d0ff;
+    font-size: 15px;
+}
+
+.detail-card,
+.vault-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(246, 211, 101, 0.4);
+    border-radius: 28px;
+    padding: 45px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.big-symbol {
+    font-size: 90px;
+    color: #a8edea;
+    margin-bottom: 10px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+}
+
+.image-box {
+    margin: 35px auto;
+    padding: 22px;
+    border-radius: 22px;
+    max-width: 550px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(168, 237, 234, 0.4);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.image-box img {
+    max-width: 100%;
+    border-radius: 18px;
+    transition: transform 0.3s ease;
+}
+
+.image-box img:hover {
+    transform: scale(1.02);
+}
+
+.info-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.hidden-hint {
+    margin-top: 35px;
+    color: #a8edea;
+    font-style: italic;
+    font-size: 16px;
+}
+
+.flag-box {
+    margin: 40px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 2px solid #f6d365;
+    border-radius: 16px;
+    color: #7CFC00;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 24px;
+    box-shadow: 0 0 30px rgba(124, 252, 0, 0.2);
+}
+
+a {
+    color: #f6d365;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+    color: #fda085;
+    text-shadow: 0 0 10px rgba(246, 211, 101, 0.5);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    background: rgba(246, 211, 101, 0.1);
+    border-radius: 12px;
+    border: 1px solid rgba(246, 211, 101, 0.3);
+    transition: all 0.3s ease;
+}
+
+.back-link:hover {
+    background: rgba(246, 211, 101, 0.2);
+    transform: translateX(-5px);
+}
+
+.info-box h3 {
+    color: #f6d365;
+    margin-top: 28px;
+    margin-bottom: 12px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-box h3::before {
+    content: '✦';
+    color: #a8edea;
+}
+
+.life-message {
+    color: #a8edea;
+    font-style: italic;
+    font-size: 20px;
+    border-left: 4px solid #f6d365;
+    padding: 15px 20px;
+    margin-top: 15px;
+    background: rgba(168, 237, 234, 0.05);
+    border-radius: 0 12px 12px 0;
+}
+
+.info-box p {
+    color: #e0e0ff;
+}
+
+.info-box strong {
+    color: #f6d365;
+}
