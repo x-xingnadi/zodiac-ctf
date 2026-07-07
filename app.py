@@ -178,7 +178,7 @@ def zodiac(sign):
     zodiac = zodiac_data[sign]
     return render_template("zodiac.html", zodiac=zodiac, sign=sign)
 
-@app.route("/star-vault")
+@app.route("/vault")
 def star_vault():
     key = request.args.get("key", "")
 
